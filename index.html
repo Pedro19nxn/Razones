@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Universo bb ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+background:black;
+color:white;
+}
+
+/* FONDO UNIVERSO */
+.universe{
+position:fixed;
+width:100%;
+height:100vh;
+background:
+radial-gradient(circle at top, rgba(82,104,255,0.35), transparent 30%),
+radial-gradient(circle at bottom, rgba(255,0,140,0.25), transparent 30%),
+linear-gradient(to bottom, #020111 0%, #0a0f2c 40%, #020111 100%);
+overflow:hidden;
+z-index:-10;
+}
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(white 1px, transparent 1px);
+background-size:50px 50px;
+animation:moveStars 80s linear infinite;
+opacity:0.7;
+}
+
+@keyframes moveStars{
+from{transform:translateY(0px);}
+to{transform:translateY(-2000px);}
+}
+
+.nebula{
+position:absolute;
+width:700px;
+height:700px;
+background:radial-gradient(circle, rgba(132,94,247,0.35), transparent 70%);
+filter:blur(50px);
+animation:floatNebula 10s ease-in-out infinite alternate;
+}
+
+.nebula2{
+right:-200px;
+top:200px;
+background:radial-gradient(circle, rgba(255,0,128,0.25), transparent 70%);
+animation-delay:2s;
+}
+
+@keyframes floatNebula{
+from{transform:translateY(0px) translateX(0px);}
+to{transform:translateY(-50px) translateX(50px);}
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+.hero-content{
+max-width:900px;
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.small-title{
+letter-spacing:5px;
+font-size:1rem;
+opacity:0.8;
+margin-bottom:10px;
+}
+
+.main-title{
+font-family:'Cormorant Garamond', serif;
+font-size:6rem;
+line-height:0.9;
+font-weight:300;
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,255,255,0.4);
+}
+
+.subtitle{
+font-size:1.3rem;
+opacity:0.85;
+margin-bottom:40px;
+}
+
+.glow-btn{
+padding:16px 40px;
+border:none;
+border-radius:40px;
+font-size:1rem;
+background:linear-gradient(45deg,#7b61ff,#ff4fd8);
+color:white;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 25px rgba(255,0,200,0.5);
+}
+
+.glow-btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 50px rgba(255,0,200,0.8);
+}
+
+.section{
+padding:120px 20px;
+position:relative;
+}
+
+.section-title{
+font-family:'Cormorant Garamond', serif;
+font-size:4rem;
+text-align:center;
+margin-bottom:70px;
+}
+
+/* MÁQUINA DE TICKETS */
+.ticket-wrapper{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+gap:50px;
+}
+
+.ticket-machine{
+width:420px;
+max-width:90%;
+height:220px;
+background:linear-gradient(to bottom,#7f1834,#4a081a);
+border-radius:35px;
+position:relative;
+box-shadow:
+0 0 60px rgba(255,0,100,0.35),
+inset 0 0 20px rgba(255,255,255,0.08);
+overflow:hidden;
+border:2px solid rgba(255,255,255,0.12);
+}
+
+.ticket-machine::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.12),transparent);
+animation:machineShine 5s linear infinite;
+}
+
+@keyframes machineShine{
+from{transform:translateX(-120%);}
+to{transform:translateX(120%);}
+}
+
+.machine-top{
+height:60px;
+background:rgba(255,255,255,0.08);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:1rem;
+letter-spacing:6px;
+font-weight:500;
+}
+
+.machine-center{
+height:100px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+gap:15px;
+}
+
+.machine-slot{
+width:180px;
+height:18px;
+background:black;
+border-radius:20px;
+box-shadow:inset 0 0 10px rgba(255,255,255,0.2);
+}
+
+.card-btn{
+padding:16px 36px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff7ac6,#ffd4ef);
+color:#5b1025;
+font-weight:bold;
+font-size:1rem;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 25px rgba(255,255,255,0.2);
+}
+
+.card-btn:hover{
+transform:scale(1.08);
+}
+
+.ticket-output{
+position:relative;
+width:100%;
+display:flex;
+justify-content:center;
+margin-top:-15px;
+}
+
+.love-card{
+width:650px;
+max-width:92%;
+min-height:260px;
+background:#f8ecd7;
+color:#2b1c14;
+border-radius:20px;
+padding:50px 40px;
+position:relative;
+display:none;
+box-shadow:
+0 20px 50px rgba(0,0,0,0.45),
+0 0 30px rgba(255,255,255,0.08);
+animation:ticketPrint 1s ease;
+overflow:hidden;
+}
+
+.love-card::before,
+.love-card::after{
+content:'';
+position:absolute;
+top:0;
+width:18px;
+height:100%;
+background:
+radial-gradient(circle at center, transparent 6px, #f8ecd7 7px);
+background-size:18px 22px;
+}
+
+.love-card::before{left:-9px;}
+.love-card::after{right:-9px;}
+
+@keyframes ticketPrint{
+from{
+opacity:0;
+transform:translateY(-80px) scale(0.7);
+}
+
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+.ticket-header{
+display:flex;
+justify-content:space-between;
+font-size:0.85rem;
+letter-spacing:4px;
+margin-bottom:35px;
+opacity:0.7;
+}
+
+.ticket-text{
+font-size:2rem;
+font-family:'Cormorant Garamond', serif;
+line-height:1.6;
+text-align:center;
+}
+
+.ticket-footer{
+margin-top:40px;
+display:flex;
+justify-content:space-between;
+font-size:0.9rem;
+opacity:0.6;
+}
+
+/* GALERÍA */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+max-width:1200px;
+margin:auto;
+}
+
+.photo{
+height:300px;
+border-radius:25px;
+position:relative;
+overflow:hidden;
+transition:0.4s;
+background:rgba(255,255,255,0.08);
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.photo:hover{
+transform:translateY(-10px) scale(1.03);
+}
+
+.photo::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+.photo span{
+position:relative;
+z-index:2;
+}
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:25px;
+}
+
+/* CARTA FINAL */
+.final-letter{
+max-width:900px;
+margin:auto;
+background:rgba(255,255,255,0.06);
+padding:70px;
+border-radius:40px;
+backdrop-filter:blur(14px);
+line-height:2;
+font-size:1.2rem;
+box-shadow:0 0 50px rgba(255,255,255,0.08);
+}
+
+.final-letter h2{
+font-family:'Cormorant Garamond', serif;
+font-size:4rem;
+margin-bottom:30px;
+text-align:center;
+}
+
+.signature{
+margin-top:40px;
+font-size:1.5rem;
+font-family:'Cormorant Garamond', serif;
+text-align:right;
+}
+
+/* CONTADOR */
+.counter{
+text-align:center;
+margin-top:40px;
+font-size:1.3rem;
+opacity:0.85;
+}
+
+/* ESTRELLAS FLOTANTES */
+.floating-star{
+position:absolute;
+font-size:1.5rem;
+opacity:0.7;
+animation:floatStar linear infinite;
+}
+
+@keyframes floatStar{
+from{
+transform:translateY(100vh) rotate(0deg);
+opacity:0;
+}
+10%{opacity:1;}
+90%{opacity:1;}
+to{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.music-note{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+border-radius:50%;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:1.5rem;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,255,255,0.2);
+z-index:10;
+}
+
+@media(max-width:768px){
+.main-title{
+font-size:4rem;
+}
+
+.section-title{
+font-size:3rem;
+}
+
+.final-letter{
+padding:40px 25px;
+}
+
+.love-card{
+padding:35px 25px;
+font-size:1.2rem;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="universe">
+<div class="stars"></div>
+<div class="nebula"></div>
+<div class="nebula nebula2"></div>
+</div>
+
+<section class="hero">
+<div class="hero-content">
+<div class="small-title">ESTE UNIVERSO PARA TI
+AMOR</div>
+<h1 class="main-title">Nahomiii (Snoppy BB) <br>& Pedro(un crack)</h1>
+<p class="subtitle">Entre millones de estrellas, volvería a encontrarte a ti sin duda.</p>
+<button class="glow-btn" onclick="scrollToSection()">Entrar al Universo amorr ✨</button>
+</div>
+</section>
+
+<section class="section" id="loveSection">
+<h2 class="section-title">Mil razones por las que te amo, pero aqui van unas amor</h2>
+
+<div class="ticket-wrapper">
+<div class="ticket-machine">
+<div class="machine-top">MÁQUINA DEL UNIVERSO</div>
+
+<div class="machine-center">
+<div class="machine-slot"></div>
+<button class="card-btn" onclick="generateCard()">Imprimir razón 💫</button>
+</div>
+</div>
+
+<div class="ticket-output">
+<div class="love-card" id="loveCard">
+<div class="ticket-header">
+<span>LOVE TICKET</span>
+<span id="ticketNumber">#001</span>
+</div>
+
+<div class="ticket-text" id="cardText"></div>
+
+<div class="ticket-footer">
+<span>Nahomi & Pedro</span>
+<span>Infinite Love ❤️❤️</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="gallery">
+
+<div class="photo">
+<img src="foto1.jpg">
+</div>
+
+<div class="photo">
+<img src="foto2.jpg">
+</div>
+
+<div class="photo">
+<img src="foto3.jpg">
+</div>
+
+<div class="photo">
+<img src="foto4.jpg">
+</div>
+
+
+<div class="music-note">🎵</div>
+
+<script>
+const reasons = [
+"Te amo porque incluso callada logras darme paz.",
+"Te amo porque contigo todo se siente más bonito.",
+"Te amo porque me haces sentir querido incluso a  lejitos.",
+"Te amo porque eres mi lugar seguro.",
+"Te amo porque siempre imagino un futuro contigo.",
+"Te amo porque tu sonrisa puede arreglar mis peores días.",
+"Te amo porque llegaste a cambiar mi universo enteroo.",
+"Te amo porque contigo aprendí lo que significa amar de verdad.",
+"Te amo porque eres mi pensamiento favorito cada noche y en cada mañana.",
+"Te amo porque incluso la distancia no puede apagar lo que siento por ti.",
+"Te amo porque haces que mi corazón se sienta en casa.",
+"Te amo porque desde que llegaste a mi vids todo tiene más color.",
+"Te amo porque jamás quiero dejar de conocerte ni amarte.",
+"Te amo porque eres unica y la mejor arte, incluso cuando no lo notas.",
+"Te amo porque te volvería a escoger en cualquier vida."
+];
+
+let count = 1;
+
+function generateCard(){
+const card = document.getElementById('loveCard');
+const text = document.getElementById('cardText');
+const number = document.getElementById('ticketNumber');
+
+const randomReason = reasons[Math.floor(Math.random()*reasons.length)];
+
+number.innerHTML = `#${String(count).padStart(3,'0')}`;
+text.innerHTML = randomReason;
+
+card.style.display='block';
+count++;
+}
+
+function scrollToSection(){
+document.getElementById('loveSection').scrollIntoView({
+behavior:'smooth'
+});
+}
+
+// CONTADOR
+const startDate = new Date('2025-04-14');
+
+function updateCounter(){
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+const counter = document.getElementById('counter');
+
+counter.innerHTML = `han pasado ${days} días y ${hours} horas desde que la vida nos junto amor mio.`;
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+
+// ESTRELLAS FLOTANTES
+function createStar(){
+const star = document.createElement('div');
+star.classList.add('floating-star');
+star.innerHTML = '✦';
+
+star.style.left = Math.random() * window.innerWidth + 'px';
+star.style.animationDuration = (Math.random()*10+8)+'s';
+star.style.fontSize = (Math.random()*20+10)+'px';
+
+ document.body.appendChild(star);
+
+setTimeout(()=>{
+star.remove();
+},18000);
+}
+
+setInterval(createStar,700);
+</script>
+
+</body>
+</html>
